@@ -185,8 +185,9 @@ This diagram details the sequence of backend activities triggered when a user ex
 stateDiagram-v2
     [*] --> RequestReceived : User queries coordinates
     state RequestReceived {
-        --> SearchAddress
-        --> SpiralSampling
+        [*] --> SearchAddress
+        --
+        [*] --> SpiralSampling
     }
     
     state SearchAddress {
@@ -220,21 +221,20 @@ stateDiagram-v2
 ## 6. Use Case Diagram
 
 ```mermaid
-leftToRightDirection
-fcg
-    actor User as "Real Estate User"
-    actor OSM as "Nominatim Server (External)"
-    actor ESRI as "ESRI Imagery Map Server (External)"
+flowchart LR
+    User["Real Estate User"]
+    OSM["Nominatim Server (External)"]
+    ESRI["ESRI Imagery Map Server (External)"]
     
-    rectangle Realty_AI_System {
-        usecase UC1 as "Estimate Price via Structured Characteristics"
-        usecase UC2 as "Search & Geocode Locations"
-        usecase UC3 as "Explore Nearby Suburbs (Spiral Search)"
-        usecase UC4 as "Discover Local Proximity Amenities"
-        usecase UC5 as "Estimate Price via Coordinates"
-        usecase UC6 as "Estimate Price via Image Upload"
-        usecase UC7 as "View Model Info & Performance Metrics"
-    }
+    subgraph Realty_AI_System [Realty_AI System]
+        UC1([Estimate Price via Structured Characteristics])
+        UC2([Search & Geocode Locations])
+        UC3([Explore Nearby Suburbs (Spiral Search)])
+        UC4([Discover Local Proximity Amenities])
+        UC5([Estimate Price via Coordinates])
+        UC6([Estimate Price via Image Upload])
+        UC7([View Model Info & Performance Metrics])
+    end
 
     User --> UC1
     User --> UC2
