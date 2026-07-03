@@ -227,13 +227,13 @@ flowchart LR
     ESRI["ESRI Imagery Map Server (External)"]
     
     subgraph Realty_AI_System [Realty_AI System]
-        UC1([Estimate Price via Structured Characteristics])
-        UC2([Search & Geocode Locations])
-        UC3([Explore Nearby Suburbs (Spiral Search)])
-        UC4([Discover Local Proximity Amenities])
-        UC5([Estimate Price via Coordinates])
-        UC6([Estimate Price via Image Upload])
-        UC7([View Model Info & Performance Metrics])
+        UC1(["Estimate Price via Structured Characteristics"])
+        UC2(["Search & Geocode Locations"])
+        UC3(["Explore Nearby Suburbs (Spiral Search)"])
+        UC4(["Discover Local Proximity Amenities"])
+        UC5(["Estimate Price via Coordinates"])
+        UC6(["Estimate Price via Image Upload"])
+        UC7(["View Model Info & Performance Metrics"])
     end
 
     User --> UC1
