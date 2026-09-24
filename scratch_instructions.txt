@@ -1,0 +1,108 @@
+=== PDF INSTRUCTIONS CONTENT ===
+--- PDF Page 1 ---
+Students are required to prepare a PowerPoint presentation based on their project work using 
+following guidelines  
+TABLE OF CONTENT  
+1. Introduction (1 Slide) 
+ Brief overview of the project  
+ Objective of the project  
+2. Problem Statement (1 Slide) 
+ Explain why this problem is important  
+3. Literature Review (1–2 Slides) 
+ Summary of existing work related to your project  
+ Key findings from previous research  
+ Limitations or gaps in existing solutions  
+4. Work Plan (1 Slide) 
+Weak  Work Status (Completed / In Progress / Pending) 
+Weak 1   
+Weak 2   
+Weak 3   
+:   
+Weak n   
+*It must align with your weekly reports. 
+5. Individual Contribution (1 Slide) 
+Member 
+Name 
+Enrollment 
+No.  
+Contribution 
+Member 1   
+Member 2   
+Member 3   
+ 
+ 
+ 
+ 
+ Clearly define the problem you are addressing  
+Major Project 
+Mandatory Guidelines for PPT Presentation 
+--- PDF Page 2 ---
+6. Work Done So Far (3–4 Slides) 
+For Application-Based Projects For Research-Based Projects 
+ UML Diagrams  
+o Include both:  
+ Structural diagrams  
+ Behavioral diagrams  
+ Application UI  
+o Screenshots of the interface  
+o Brief explanation of features  
+ 
+ Dataset Details  
+o Source, size, and type of data 
+used  
+ Proposed Methodology  
+o Architecture/flow diagram  
+o Mathematical or algorithmic 
+explanation  
+ Result Analysis (If any) 
+o Graphs, tables, or performance 
+metrics  
+o Interpretation of results  
+ 
+7. Work to be done (1 Slide) 
+ Remaining tasks  
+8. Conclusion (1 Slide) 
+ Summary of progress so far  
+ Expected outcomes  
+9. References (1 Slide – IEEE Format) 
+ List all references used  
+ Follow proper IEEE citation format 
+ 
+Additional Instructions 
+ Keep slides concise (avoid too much text)  
+ Use diagrams, charts, and visuals wherever Needed  
+ Maintain consistent formatting and font style (As per given template ) 
+ Ensure clarity and readability 
+ 
+Important Notice: The use of AI-generated images is strictly prohibited in any 
+section of the presentation. 
+ 
+
+=== PPTX FORMAT CONTENT ===
+Total Slides in Template: 4
+--- Slide 1 ---
+  P: Project Name
+  P: Jaypee University of Engineering & Technology, Guna 
+  P: by:
+  P: Student 1 (Er No.)
+  P: Student 2 (Er no.)
+  P: Student 3 (Er no.)
+  P: 
+  P: Under the supervision of:
+  P: 
+  P: Guide Name
+--- Slide 2 ---
+  P: 
+  P: 
+  P: 2
+  P: 
+--- Slide 3 ---
+  P: 
+  P: 
+  P: 3
+  P: 
+--- Slide 4 ---
+  P: Thank You
+  P: 
+  P: 4
+  P: 

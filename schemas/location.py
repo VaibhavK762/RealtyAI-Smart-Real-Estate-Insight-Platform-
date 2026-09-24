@@ -42,3 +42,5 @@ class AmenitiesResponse(BaseModel):
     amenities: list[Amenity]
     radius_m: int
     counts: dict[str, int]
+    liveability_score: int = 80
+    liveability_rating: str = "Very Walkable"

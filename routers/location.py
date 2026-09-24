@@ -1,5 +1,6 @@
 import math
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests as http_client
 from fastapi import APIRouter, HTTPException, Query
 from schemas.location import (
@@ -190,6 +191,70 @@ def get_residential_areas(
     )
 
 
+# Simple in-memory TTL cache for amenities
+_AMENITIES_CACHE: dict[tuple, tuple[float, AmenitiesResponse]] = {}
+_CACHE_TTL = 300  # 5 minutes cache lifetime
+
+
+def _nominatim_search_with_retry(q: str, viewbox: str, limit: int = 8, max_retries: int = 2) -> list:
+    for attempt in range(max_retries + 1):
+        try:
+            resp = http_client.get(
+                NOMINATIM_SEARCH,
+                params={"q": q, "format": "json", "limit": limit,
+                        "viewbox": viewbox, "bounded": "1", "addressdetails": "0"},
+                headers=HEADERS,
+                timeout=6,
+            )
+            if resp.status_code == 200:
+                return resp.json()
+        except Exception:
+            if attempt < max_retries:
+                time.sleep(0.15 * (attempt + 1))
+    return []
+
+
+def _calculate_liveability(amenities: list[Amenity]) -> tuple[int, str]:
+    if not amenities:
+        return 35, "Car-Dependent Location"
+
+    groups = {
+        "Healthcare": ["Hospital", "Clinic", "Pharmacy"],
+        "Education":  ["School", "University"],
+        "Shopping":   ["Supermarket", "Bank", "Pharmacy"],
+        "Transit":    ["Airport", "Bus Station", "Fuel Station"],
+        "Leisure":    ["Park", "Restaurant", "Cafe"],
+    }
+
+    score = 0
+    for g_name, cats in groups.items():
+        matching = [a for a in amenities if a.category in cats]
+        if matching:
+            min_dist = min(a.distance_m for a in matching)
+            if min_dist <= 500:
+                score += 18
+            elif min_dist <= 1000:
+                score += 14
+            elif min_dist <= 2000:
+                score += 9
+            else:
+                score += 5
+
+    density_bonus = min(len(amenities), 10)
+    total_score = min(score + density_bonus, 100)
+
+    if total_score >= 85:
+        rating = "Walker's Paradise & Excellent Access"
+    elif total_score >= 70:
+        rating = "Very Walkable & Convenient"
+    elif total_score >= 50:
+        rating = "Somewhat Walkable"
+    else:
+        rating = "Car-Dependent Location"
+
+    return total_score, rating
+
+
 @router.get(
     "/amenities",
     response_model=AmenitiesResponse,
@@ -201,9 +266,16 @@ def get_amenities(
     radius_m: int = Query(2000, ge=100, le=10000),
 ):
     """
-    Use Nominatim special-phrase search per category in a bounding box.
-    Sequential with a small delay to respect the 1 req/s rate limit.
+    Find nearby amenities with caching, parallel category querying,
+    and a calculated Real Estate Liveability Index (0-100).
     """
+    cache_key = (round(lat, 3), round(lon, 3), radius_m)
+    now = time.time()
+    if cache_key in _AMENITIES_CACHE:
+        ts, cached_resp = _AMENITIES_CACHE[cache_key]
+        if now - ts < _CACHE_TTL:
+            return cached_resp
+
     vbox         = _viewbox(lat, lon, radius_m)
     airport_vbox = _viewbox(lat, lon, min(radius_m * 10, 50_000))
 
@@ -211,28 +283,45 @@ def get_amenities(
     counts: dict[str, int]   = {}
     seen: set                = set()
 
-    for q, cat in AMENITY_QUERIES:
+    def _fetch_category(query_tuple):
+        q, cat = query_tuple
         vb = airport_vbox if q == "airport" else vbox
-        try:
-            items = _nominatim_search(q, vb, limit=8)
-            for item in items:
-                name   = item.get("display_name", "").split(",")[0].strip() or "Unknown"
-                el_lat = float(item["lat"])
-                el_lon = float(item["lon"])
-                uid    = (name, cat, round(el_lat, 3), round(el_lon, 3))
-                if uid in seen:
-                    continue
-                seen.add(uid)
-                dist = _haversine(lat, lon, el_lat, el_lon)
-                icon = ICON_MAP.get(cat, "📍")
-                amenities.append(Amenity(
-                    name=name, category=cat, icon=icon,
-                    lat=el_lat, lon=el_lon, distance_m=round(dist),
-                ))
-                counts[cat] = counts.get(cat, 0) + 1
-        except Exception:
-            pass
-        time.sleep(0.12)   # Nominatim rate limit
+        items = _nominatim_search_with_retry(q, vb, limit=8)
+        return cat, items
+
+    # Parallel category execution with ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = [executor.submit(_fetch_category, qt) for qt in AMENITY_QUERIES]
+        for future in as_completed(futures):
+            try:
+                cat, items = future.result()
+                for item in items:
+                    name   = item.get("display_name", "").split(",")[0].strip() or "Unknown"
+                    el_lat = float(item["lat"])
+                    el_lon = float(item["lon"])
+                    uid    = (name, cat, round(el_lat, 3), round(el_lon, 3))
+                    if uid in seen:
+                        continue
+                    seen.add(uid)
+                    dist = _haversine(lat, lon, el_lat, el_lon)
+                    icon = ICON_MAP.get(cat, "📍")
+                    amenities.append(Amenity(
+                        name=name, category=cat, icon=icon,
+                        lat=el_lat, lon=el_lon, distance_m=round(dist),
+                    ))
+                    counts[cat] = counts.get(cat, 0) + 1
+            except Exception:
+                pass
 
     amenities.sort(key=lambda a: a.distance_m)
-    return AmenitiesResponse(amenities=amenities, radius_m=radius_m, counts=counts)
+    score, rating = _calculate_liveability(amenities)
+
+    response = AmenitiesResponse(
+        amenities=amenities,
+        radius_m=radius_m,
+        counts=counts,
+        liveability_score=score,
+        liveability_rating=rating,
+    )
+    _AMENITIES_CACHE[cache_key] = (now, response)
+    return response

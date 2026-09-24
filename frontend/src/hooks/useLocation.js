@@ -12,6 +12,8 @@ export function useLocation() {
   const [amenities,       setAmenities]       = useState(null)
   const [amenityCounts,   setAmenityCounts]   = useState({})
   const [amenityRadius,   setAmenityRadius]   = useState(2000)
+  const [liveabilityScore, setLiveabilityScore] = useState(80)
+  const [liveabilityRating, setLiveabilityRating] = useState('Very Walkable')
   const [prediction,      setPrediction]      = useState(null)
   const [previewUrl,      setPreviewUrl]      = useState(null)
   const [isSearching,     setIsSearching]     = useState(false)
@@ -39,6 +41,22 @@ export function useLocation() {
     }, 400)
   }, [])
 
+  const fetchAmenities = useCallback(async (lat, lon, radius) => {
+    setIsLoadingAmenities(true)
+    setAmenities(null)
+    try {
+      const data = await locationService.getAmenities(lat, lon, radius)
+      setAmenities(data.amenities)
+      setAmenityCounts(data.counts)
+      setLiveabilityScore(data.liveability_score ?? 80)
+      setLiveabilityRating(data.liveability_rating ?? 'Very Walkable')
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setIsLoadingAmenities(false)
+    }
+  }, [])
+
   const fetchAreas = useCallback(async (lat, lon, name) => {
     setIsLoadingAreas(true)
     setAreas([])
@@ -50,13 +68,30 @@ export function useLocation() {
     try {
       const data = await locationService.getResidentialAreas(lat, lon, 5, name)
       setAreas(data.areas)
-      setSelectedLocation({ name: data.location_name, lat, lon })
+      const locName = data.location_name || name || 'Selected Location'
+      setSelectedLocation({ name: locName, lat, lon })
+
+      // Auto-select 1st residential area or fallback to searched location coordinates
+      if (data.areas && data.areas.length > 0) {
+        const firstArea = data.areas[0]
+        setSelectedArea(firstArea)
+        fetchAmenities(firstArea.lat, firstArea.lon, amenityRadius)
+      } else {
+        const defaultArea = {
+          name: locName,
+          lat, lon,
+          distance_m: 0,
+          zoom: 17,
+        }
+        setSelectedArea(defaultArea)
+        fetchAmenities(lat, lon, amenityRadius)
+      }
     } catch (err) {
       setError(err.message)
     } finally {
       setIsLoadingAreas(false)
     }
-  }, [])
+  }, [amenityRadius, fetchAmenities])
 
   const handleSelectSuggestion = useCallback((suggestion) => {
     setQuery(suggestion.name)
@@ -83,20 +118,6 @@ export function useLocation() {
       }
     )
   }, [fetchAreas])
-
-  const fetchAmenities = useCallback(async (lat, lon, radius) => {
-    setIsLoadingAmenities(true)
-    setAmenities(null)
-    try {
-      const data = await locationService.getAmenities(lat, lon, radius)
-      setAmenities(data.amenities)
-      setAmenityCounts(data.counts)
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setIsLoadingAmenities(false)
-    }
-  }, [])
 
   const handleSelectArea = useCallback((area) => {
     setSelectedArea(area)
@@ -128,6 +149,7 @@ export function useLocation() {
   return {
     query, suggestions, showSuggestions, selectedLocation,
     areas, selectedArea, amenities, amenityCounts, amenityRadius,
+    liveabilityScore, liveabilityRating,
     prediction, previewUrl,
     isSearching, isLoadingAreas, isLoadingAmenities, isPredicting, error,
     handleQueryChange, handleSelectSuggestion, handleNearMe,

@@ -1,0 +1,27 @@
+Total Slides in updated Presentation format (2).pptx: 26
+Slide  1: 12 text blocks | Page Num: True | Sample: Realty_AI: Smart Real Estate Insight Platform
+Slide  2: 34 text blocks | Page Num: True | Sample: 2. Problem Statement: Why & What Realty_AI Solves
+Slide  3: 26 text blocks | Page Num: True | Sample: 1. Introduction & Project Objectives
+Slide  4: 17 text blocks | Page Num: True | Sample: Thank You
+Slide  5: 17 text blocks | Page Num: True | Sample: 3. Literature Review (Part 2): Gaps & Solution
+Slide  6:  3 text blocks | Page Num: True | Sample: 4. Work Plan: Project Milestones & Timeline
+Slide  7:  3 text blocks | Page Num: True | Sample: 5. Individual Contribution: Team Roles
+Slide  8: 19 text blocks | Page Num: True | Sample: 6. Work Done So Far: Application UI & User Flow
+Slide  9: 11 text blocks | Page Num: True | Sample: 6. Work Done So Far: Machine Learning Tech Stack
+Slide 10: 18 text blocks | Page Num: True | Sample: 6. Work Done So Far: Amenities Algorithms & Formulas
+Slide 11: 20 text blocks | Page Num: True | Sample: 6. Work Done So Far: Dataset & Result Analysis
+Slide 12: 15 text blocks | Page Num: True | Sample: 7. Work to be Done: Roadmap & Enhancements
+Slide 13: 17 text blocks | Page Num: True | Sample: 8. Conclusion: Progress & Expected Outcomes
+Slide 14: 11 text blocks | Page Num: True | Sample: 9. References: Academic Citations (IEEE Format)
+Slide 15: 15 text blocks | Page Num: True | Sample: 3. Literature Review (Part 1): Existing Research
+Slide 16: 17 text blocks | Page Num: True | Sample: 3. Literature Review (Part 2): Gaps & Solution
+Slide 17:  3 text blocks | Page Num: True | Sample: 4. Work Plan: Project Milestones & Timeline
+Slide 18:  3 text blocks | Page Num: True | Sample: 5. Individual Contribution: Team Roles
+Slide 19: 19 text blocks | Page Num: True | Sample: 6. Work Done So Far: Application UI & User Flow
+Slide 20: 11 text blocks | Page Num: True | Sample: 6. Work Done So Far: Machine Learning Tech Stack
+Slide 21: 18 text blocks | Page Num: True | Sample: 6. Work Done So Far: Amenities Algorithms & Formulas
+Slide 22: 20 text blocks | Page Num: True | Sample: 6. Work Done So Far: Dataset & Result Analysis
+Slide 23: 15 text blocks | Page Num: True | Sample: 7. Work to be Done: Roadmap & Enhancements
+Slide 24: 17 text blocks | Page Num: True | Sample: 8. Conclusion: Progress & Expected Outcomes
+Slide 25: 11 text blocks | Page Num: True | Sample: 9. References: Academic Citations (IEEE Format)
+Slide 26:  4 text blocks | Page Num: True | Sample: Thank You

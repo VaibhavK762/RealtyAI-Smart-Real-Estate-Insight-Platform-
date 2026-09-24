@@ -1,0 +1,138 @@
+Slide dimensions: 10.000 x 7.500 inches
+Total slides in template: 4
+
+=== TEMPLATE SLIDE 1 ===
+Layout: Title Slide
+  Shape: Title 1 | Type: PLACEHOLDER (14) | x=1.42, y=0.33, w=7.08, h=0.92
+    P: 'Project Name'
+  Shape: Subtitle 2 | Type: PLACEHOLDER (14) | x=2.58, y=6.62, w=7.33, h=0.75
+    P: 'Jaypee University of Engineering & Technology, Guna '
+  Shape: TextBox 3 | Type: TEXT_BOX (17) | x=2.08, y=1.50, w=5.75, h=1.62
+    P: 'by:'
+    P: 'Student 1 (Er No.)'
+    P: 'Student 2 (Er no.)'
+    P: 'Student 3 (Er no.)'
+    P: ''
+  Shape: TextBox 4 | Type: TEXT_BOX (17) | x=2.50, y=3.08, w=5.00, h=1.01
+    P: 'Under the supervision of:'
+    P: ''
+    P: 'Guide Name'
+  Shape: Picture 2 | Type: PICTURE (13) | x=4.50, y=4.75, w=1.14, h=1.36
+
+=== TEMPLATE SLIDE 2 ===
+Layout: Title and Content
+  Shape: Title 1 | Type: PLACEHOLDER (14) | x=0.67, y=0.25, w=8.92, h=1.08
+    P: ''
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14) | x=0.67, y=1.75, w=8.92, h=4.92
+    P: ''
+  Shape: Slide Number Placeholder 3 | Type: PLACEHOLDER (14) | x=0.00, y=1.39, w=0.58, h=0.27
+    P: '2'
+  Shape: Footer Placeholder 4 | Type: PLACEHOLDER (14) | x=0.67, y=6.83, w=5.93, h=0.40
+    P: ''
+
+=== TEMPLATE SLIDE 3 ===
+Layout: Title and Content
+  Shape: Title 1 | Type: PLACEHOLDER (14) | x=0.67, y=0.25, w=8.92, h=1.08
+    P: ''
+  Shape: Content Placeholder 2 | Type: PLACEHOLDER (14) | x=0.67, y=1.75, w=8.92, h=4.92
+    P: ''
+  Shape: Slide Number Placeholder 3 | Type: PLACEHOLDER (14) | x=0.00, y=1.39, w=0.58, h=0.27
+    P: '3'
+  Shape: Footer Placeholder 4 | Type: PLACEHOLDER (14) | x=0.67, y=6.83, w=5.93, h=0.40
+    P: ''
+
+=== TEMPLATE SLIDE 4 ===
+Layout: Section Header
+  Shape: Text Placeholder 4 | Type: PLACEHOLDER (14) | x=1.08, y=3.67, w=7.79, h=1.83
+    P: 'Thank You'
+  Shape: Title 3 | Type: PLACEHOLDER (14) | x=1.50, y=1.75, w=8.33, h=1.08
+    P: ''
+  Shape: Picture 2 | Type: PICTURE (13) | x=4.00, y=0.17, w=1.33, h=1.58
+  Shape: Slide Number Placeholder 5 | Type: PLACEHOLDER (14) | x=0.00, y=1.92, w=1.42, h=0.77
+    P: '4'
+  Shape: Footer Placeholder 6 | Type: PLACEHOLDER (14) | x=0.67, y=6.83, w=5.93, h=0.40
+    P: ''
+
+=== SLIDE LAYOUTS ===
+Layout 0: Title Slide
+  L-Shape: Rectangle 6 | Type: AUTO_SHAPE (1)
+  L-Shape: Rectangle 9 | Type: AUTO_SHAPE (1)
+  L-Shape: Rectangle 10 | Type: AUTO_SHAPE (1)
+  L-Shape: Title 7 | Type: PLACEHOLDER (14)
+  L-Shape: Subtitle 8 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 27 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 16 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 28 | Type: PLACEHOLDER (14)
+Layout 1: Title and Content
+  L-Shape: Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 3 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 4 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 5 | Type: PLACEHOLDER (14)
+  L-Shape: Content Placeholder 7 | Type: PLACEHOLDER (14)
+Layout 2: Section Header
+  L-Shape: Text Placeholder 2 | Type: PLACEHOLDER (14)
+  L-Shape: Rectangle 6 | Type: AUTO_SHAPE (1)
+  L-Shape: Rectangle 7 | Type: AUTO_SHAPE (1)
+  L-Shape: Rectangle 8 | Type: AUTO_SHAPE (1)
+  L-Shape: Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 11 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 12 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 13 | Type: PLACEHOLDER (14)
+Layout 3: Two Content
+  L-Shape: Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Content Placeholder 8 | Type: PLACEHOLDER (14)
+  L-Shape: Content Placeholder 10 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 7 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 9 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 11 | Type: PLACEHOLDER (14)
+Layout 4: Comparison
+  L-Shape: Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Content Placeholder 10 | Type: PLACEHOLDER (14)
+  L-Shape: Content Placeholder 12 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 9 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 11 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 13 | Type: PLACEHOLDER (14)
+  L-Shape: Text Placeholder 15 | Type: PLACEHOLDER (14)
+  L-Shape: Text Placeholder 14 | Type: PLACEHOLDER (14)
+Layout 5: Title Only
+  L-Shape: Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 2 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 3 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 4 | Type: PLACEHOLDER (14)
+Layout 6: Blank
+  L-Shape: Date Placeholder 1 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 2 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 3 | Type: PLACEHOLDER (14)
+Layout 7: Content with Caption
+  L-Shape: Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 4 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 5 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 6 | Type: PLACEHOLDER (14)
+  L-Shape: Text Placeholder 2 | Type: PLACEHOLDER (14)
+  L-Shape: Content Placeholder 8 | Type: PLACEHOLDER (14)
+Layout 8: Picture with Caption
+  L-Shape: Text Placeholder 3 | Type: PLACEHOLDER (14)
+  L-Shape: Rectangle 7 | Type: AUTO_SHAPE (1)
+  L-Shape: Rectangle 8 | Type: AUTO_SHAPE (1)
+  L-Shape: Rectangle 9 | Type: AUTO_SHAPE (1)
+  L-Shape: Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Rectangle 10 | Type: AUTO_SHAPE (1)
+  L-Shape: Date Placeholder 11 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 12 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 13 | Type: PLACEHOLDER (14)
+  L-Shape: Picture Placeholder 2 | Type: PLACEHOLDER (14)
+Layout 9: Title and Vertical Text
+  L-Shape: Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Vertical Text Placeholder 2 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 3 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 4 | Type: PLACEHOLDER (14)
+  L-Shape: Slide Number Placeholder 5 | Type: PLACEHOLDER (14)
+Layout 10: Vertical Title and Text
+  L-Shape: Vertical Title 1 | Type: PLACEHOLDER (14)
+  L-Shape: Vertical Text Placeholder 2 | Type: PLACEHOLDER (14)
+  L-Shape: Date Placeholder 3 | Type: PLACEHOLDER (14)
+  L-Shape: Footer Placeholder 4 | Type: PLACEHOLDER (14)
+  L-Shape: Rectangle 6 | Type: AUTO_SHAPE (1)
+  L-Shape: Rectangle 7 | Type: AUTO_SHAPE (1)
+  L-Shape: Rectangle 8 | Type: AUTO_SHAPE (1)
+  L-Shape: Slide Number Placeholder 5 | Type: PLACEHOLDER (14)

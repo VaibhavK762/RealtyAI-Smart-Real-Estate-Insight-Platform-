@@ -1,0 +1,44 @@
+=== SLIDE 1 Shapes ===
+Shape ID=2, Name=Title 1, Type=PLACEHOLDER (14)
+   p[0]: 'Project Name'
+Shape ID=3, Name=Subtitle 2, Type=PLACEHOLDER (14)
+   p[0]: 'Jaypee University of Engineering & Technology, Guna '
+Shape ID=4, Name=TextBox 3, Type=TEXT_BOX (17)
+   p[0]: 'by:'
+   p[1]: 'Student 1 (Er No.)'
+   p[2]: 'Student 2 (Er no.)'
+   p[3]: 'Student 3 (Er no.)'
+   p[4]: ''
+Shape ID=5, Name=TextBox 4, Type=TEXT_BOX (17)
+   p[0]: 'Under the supervision of:'
+   p[1]: ''
+   p[2]: 'Guide Name'
+Shape ID=1026, Name=Picture 2, Type=PICTURE (13)
+=== SLIDE 2 Shapes ===
+Shape ID=2, Name=Title 1, Type=PLACEHOLDER (14)
+   p[0]: ''
+Shape ID=3, Name=Content Placeholder 2, Type=PLACEHOLDER (14)
+   p[0]: ''
+Shape ID=4, Name=Slide Number Placeholder 3, Type=PLACEHOLDER (14)
+   p[0]: '2'
+Shape ID=5, Name=Footer Placeholder 4, Type=PLACEHOLDER (14)
+   p[0]: ''
+=== SLIDE 3 Shapes ===
+Shape ID=2, Name=Title 1, Type=PLACEHOLDER (14)
+   p[0]: ''
+Shape ID=3, Name=Content Placeholder 2, Type=PLACEHOLDER (14)
+   p[0]: ''
+Shape ID=4, Name=Slide Number Placeholder 3, Type=PLACEHOLDER (14)
+   p[0]: '3'
+Shape ID=5, Name=Footer Placeholder 4, Type=PLACEHOLDER (14)
+   p[0]: ''
+=== SLIDE 4 Shapes ===
+Shape ID=5, Name=Text Placeholder 4, Type=PLACEHOLDER (14)
+   p[0]: 'Thank You'
+Shape ID=4, Name=Title 3, Type=PLACEHOLDER (14)
+   p[0]: ''
+Shape ID=3074, Name=Picture 2, Type=PICTURE (13)
+Shape ID=6, Name=Slide Number Placeholder 5, Type=PLACEHOLDER (14)
+   p[0]: '4'
+Shape ID=7, Name=Footer Placeholder 6, Type=PLACEHOLDER (14)
+   p[0]: ''

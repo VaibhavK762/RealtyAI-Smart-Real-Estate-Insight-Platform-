@@ -8,6 +8,7 @@ export default function LocationTab() {
   const {
     query, suggestions, showSuggestions, selectedLocation,
     areas, selectedArea, amenities, amenityRadius,
+    liveabilityScore, liveabilityRating,
     prediction, previewUrl,
     isSearching, isLoadingAreas, isLoadingAmenities, isPredicting, error,
     handleQueryChange, handleSelectSuggestion, handleNearMe,
@@ -56,11 +57,24 @@ export default function LocationTab() {
             ) : (
               <>
                 {selectedLocation && !isLoadingAreas && (
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-semibold text-slate-700">
-                      Near <span className="text-blue-600">{selectedLocation.name}</span>
-                    </h3>
-                    <span className="text-xs text-slate-400">{areas.length} area{areas.length !== 1 ? 's' : ''}</span>
+                  <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                    <button
+                      onClick={() => handleSelectArea({
+                        name: selectedLocation.name,
+                        lat: selectedLocation.lat,
+                        lon: selectedLocation.lon,
+                        distance_m: 0,
+                        zoom: 17,
+                      })}
+                      className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors flex items-center gap-1.5"
+                      title="Click to view amenities for central location"
+                    >
+                      <span>📍 Near</span>
+                      <span className="text-blue-600 underline decoration-blue-300 underline-offset-2">{selectedLocation.name}</span>
+                    </button>
+                    <span className="text-xs text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full font-medium">
+                      {areas.length} area{areas.length !== 1 ? 's' : ''}
+                    </span>
                   </div>
                 )}
                 <ResidentialGrid
@@ -92,6 +106,8 @@ export default function LocationTab() {
               amenityRadius={amenityRadius}
               onRadiusChange={handleRadiusChange}
               isLoadingAmenities={isLoadingAmenities}
+              liveabilityScore={liveabilityScore}
+              liveabilityRating={liveabilityRating}
               prediction={prediction}
               previewUrl={previewUrl}
               isPredicting={isPredicting}
